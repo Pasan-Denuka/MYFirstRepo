@@ -1,0 +1,46 @@
+﻿@model ToDo
+@{
+    ViewBag.Title = "Edit";
+}
+@using (Html.BeginForm("Edit", "Todo", FormMethod.Post))
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Id)
+        @Html.TextBoxFor(m => m.Id, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Id, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Title)
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Details)
+        @Html.TextBoxFor(m => m.Details, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Details, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Date)
+        @Html.TextBoxFor(m => m.Date, "{0:yyyy-MM-dd}",
+        new { @class = "form-control", type = "date" })
+    @Html.ValidationMessageFor(m => m.Date, "", new { @class = "text-danger" })
+</div>
+
+<div class="form-group">
+    <div class="form-check">
+        @Html.CheckBoxFor(m => m.IsDone, new { @class = "form-check-input" })
+        @Html.LabelFor(m => m.IsDone, new { @class = "form-check-label" })
+    </div>
+</div>
+
+<div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    |
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-info" })
+</div>
+}
